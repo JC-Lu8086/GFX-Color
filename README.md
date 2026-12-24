@@ -5,7 +5,7 @@ Convert Fujifilm GFX 100-series RAF files into synthetic 3FR files for Hasselbla
 原作者：[HippsZ](https://www.rednote.com/user/profile/61bc9e3100000000210283c0) · FUJIRaw Bridge BETA V2  
 本项目经原作者许可发布。GFX Color 2 将原作的 RAW 转换思路扩展到 GFX 100 / 100S，另提供独立 TIFF 渲染。项目与富士、哈苏均无官方关联。
 
-[下载 v2.0.0](https://github.com/JC-Lu8086/GFX-Color/releases/tag/v2.0.0) · [反馈兼容性问题](https://github.com/JC-Lu8086/GFX-Color/issues)
+[下载源码 ZIP](https://github.com/JC-Lu8086/GFX-Color/archive/refs/heads/main.zip) · [发行版与附件](https://github.com/JC-Lu8086/GFX-Color/releases) · [反馈兼容性问题](https://github.com/JC-Lu8086/GFX-Color/issues)
 
 ## 与 HippsZ BETA V2 的区别
 
@@ -46,7 +46,7 @@ python bridge.py --target X2D2 --format raw -o ./output "/path/to/photo.RAF"
 
 ## Mac 版
 
-从 Release 下载 GFXColor2_Mac_Source.zip。保留整个文件夹，解压后双击 GFX_Bridge.command。选片时可多选，选择机型、3FR 或 TIFF 或两者、白平衡，再选输出文件夹。命令行也能单独运行。示例在本目录下执行。
+从源码 ZIP 运行时，可在解压目录中执行 `zsh GFX_Bridge.command`，首次编译选片器需要 Apple 命令行开发工具。使用 Release 提供的 GFXColor2_Mac_Source.zip 时，保留整个文件夹，解压后双击 GFX_Bridge.command。选片时可多选，选择机型、3FR 或 TIFF 或两者、白平衡，再选输出文件夹。命令行也能单独运行。示例在本目录下执行。
 
 ```sh
 /usr/bin/python3 bridge.py --target X2D2 --format raw -o ./output "/path/to/photo.RAF"
@@ -58,7 +58,7 @@ python bridge.py --target X2D2 --format raw -o ./output "/path/to/photo.RAF"
 
 ## Windows 修改版
 
-从 Release 下载 GFXColor2_Win64.exe，程序未签名，基于 HippsZ BETA V2 副本，保留原版 50 系列路径，100 系列使用新增逻辑。在原窗口的处理模式中选择对应的 3FR 或直出 TIFF。第一项默认将 100 系列交给 X2D II，50 系列交给原版 X1D。两种目标机型均有独立的测试棚选项。命令行用法如下。
+Windows 预编译版 GFXColor2_Win64.exe 在 Releases 中单独分发。程序未签名，基于 HippsZ BETA V2 副本，保留原版 50 系列路径，100 系列使用新增逻辑。在原窗口的处理模式中选择对应的 3FR 或直出 TIFF。第一项默认将 100 系列交给 X2D II，50 系列交给原版 X1D。两种目标机型均有独立的测试棚选项。命令行用法如下。
 
 ```powershell
 .\GFXColor2_Win64.exe --x2d2 "D:\Output" "D:\Input\photo.RAF"

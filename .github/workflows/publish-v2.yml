@@ -1,0 +1,62 @@
+name: Publish GFX Color 2.0.0
+on:
+  push:
+    branches: [release/v2.0.0]
+permissions:
+  contents: write
+concurrency: publish-gfx-color-v2
+jobs:
+  publish:
+    if: github.repository == 'JC-Lu8086/GFX-Color'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify release files and publish only v2.0.0
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: JC-Lu8086/GFX-Color
+        run: |
+          set -euo pipefail
+          source_commit=938d23f1ca47cf9815da813bae0bcd43c57df1fd
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$source_commit"
+          get_blob() {
+            gh api "repos/$GH_REPO/git/blobs/$1" --jq .content | base64 --decode
+          }
+          get_blob c768dd9aeff3a4e0d5eff107a90dc90e12eab0bd > GFXColor2_Mac_Source.zip
+          # Concatenate the transport chunks in order. Never run any of the downloaded files.
+          cat > parts.txt <<'END'
+          f4c4f24d8209bf9bc640030f5ecc97444183830e
+          8b3f04b6656d4224832e10fd10e8fc51de0b6cfe
+          e2ce3e9adf7658dd88be8b2fad397d71d865c294
+          ca8e87fc21fffbdba92a5ac14baef5420a3cb553
+          bf4da87ff20afdad38c3a86014cc6de413d986bb
+          8830c30a6759f4576274d8660a749fabadc48289
+          d7ba9ba690eed9ecf7db3544ec03bc85af538e45
+          7779bc2788bf0fbbc156e247e9030ab679ff4458
+          6f8601fd17b12f300db3d25705778dc87b0dd7c8
+          72ae8a1700eb7936fa4d81f98ec31983c568be69
+          END
+          while read -r part; do
+            get_blob "$part"
+          done < parts.txt > GFXColor2_Win64.exe
+          cat > SHA256SUMS.txt <<'END'
+          352907c4c3124ad9f3ccc61b6e88daee5ae57cc17f0d758415b70488765538a9  GFXColor2_Mac_Source.zip
+          ad35d106af95d923b1fa86f7684da7ec2fbf937353b1aaa6fdff9fae1387e82c  GFXColor2_Win64.exe
+          END
+          sha256sum -c SHA256SUMS.txt
+          cat > notes.md <<'END'
+          **原作者：[HippsZ](https://www.rednote.com/user/profile/61bc9e3100000000210283c0)** · FUJIRaw Bridge BETA V2，已获许可发布。
+          
+          GFX Color 2 为 GFX 100 / 100S 增加 X2D II 和 X1D 两种目标。生成 3FR 后可在 Phocus 中继续处理，也可用 Direct 直接输出 16 位 Adobe RGB TIFF。Direct 通过样片拟合色彩，无法保证与哈苏实拍完全一致。
+          
+          - **Windows x64** 下载 `GFXColor2_Win64.exe`。程序未签名，图形界面仍待 Windows 实机验证。
+          - **macOS** 解压 `GFXColor2_Mac_Source.zip` 并保留完整目录。按 README 安装 NumPy 和 Pillow。双击 `GFX_Bridge.command` 首次运行会编译选片器，需要 Apple 命令行开发工具。也可以直接用 Python 运行 `bridge.py`。
+          - **下载校验** 两个文件的 SHA-256 见 `SHA256SUMS.txt`。
+          
+          已用 GFX 100 的 16 位未压缩 RAF 在 macOS 和 Phocus 4.3.1 验证。GFX 100S 真机、14 位与压缩 RAF 仍待验证。请保留原始 RAF，合成 3FR 中的机身和镜头标签可能与实际拍摄设备不同。
+          END
+          gh release create v2.0.0 --repo "$GH_REPO" --target "$source_commit" \
+            --title 'GFX Color 2.0.0 · GFX 100 / 100S — Phocus 3FR & Direct TIFF' \
+            --notes-file notes.md GFXColor2_Mac_Source.zip GFXColor2_Win64.exe SHA256SUMS.txt
+          gh release view v2.0.0 --repo "$GH_REPO" --json url,assets,isDraft,tagName

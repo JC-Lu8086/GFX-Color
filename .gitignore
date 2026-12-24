@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/Picker
+/output/
+/GFX-Color/
+/IMG/
+/HBtest/
+*.[Rr][Aa][Ff]
+*.3[fF][rR]
+*.[Ff][Ff][Ff]
+*.[Tt][Ii][Ff]*
+*.exe
+*.zip
+*.[Dd][Aa][Tt]
